@@ -1,0 +1,81 @@
+---
+import ActionButton from './ActionButton.astro';
+import TagDomain from './TagDomain.astro';
+---
+
+<section class="px-5 py-7">
+
+    <div class="flex justify-center items-center gap-2 mt-1 mb-3 font-semibold">
+        <div class="flex items-center gap-2 text-sm text-neutral-600">
+
+            <svg class="size-4.5" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
+
+            <div>
+                <span>Disponible pour une </span>
+                <span class="relative inline-block z-0">
+                    <span class="absolute bottom-0 left-0 w-full h-3 bg-red-200 -rotate-1 -z-10 rounded-sm"></span>
+                        alternance
+                </span>
+                <span> ou un </span>
+                <span class="relative inline-block z-0">
+                    <span class="absolute bottom-0 left-0 w-full h-3 bg-red-200 -rotate-1 -z-10 rounded-sm"></span>
+                        stage
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-6">
+        <h1 class="text-4xl font-bold pt-6 pb-2 text-center">Lucie Freihaut</h1>
+        <p class="text-2xl font-medium text-center text-primary font-title">Développeuse fullstack</p>
+
+        <div class="flex justify-center items-center gap-2 mt-3 mb-7">
+            <TagDomain 
+                content='Web'
+            />
+            <TagDomain 
+                content='Logiciel'
+            />
+            <TagDomain 
+                content='UI/UX'
+            />
+        </div>
+
+        <p>J'aime penser l'expérience utilisateur avant le code et la logique pour construire des solutions utiles et solides.</p>
+
+        <!-- <div class="flex gap-2.5 text-xs text-gray-600 py-4">
+            <svg class="w-4 h-4 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/>
+                <circle cx="12" cy="10" r="3"/>
+            </svg>
+
+            <span>Bordeaux</span>
+            <span>·</span>
+            <span>Disponible dès maintenant</span>
+        </div> -->
+    </div>
+
+    <div class="flex flex-col gap-3 mb-2 w-3/4 mx-auto">
+
+        <ActionButton title="Découvrir mes projets" 
+            action="/projects">
+            <svg class="w-4.5 h-4.5" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>
+            </svg>
+        </ActionButton>
+
+        <ActionButton title="En apprendre plus" 
+            action="#about" variant='secondary'>
+            <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 15V3"/>
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <path d="m7 10 5 5 5-5"/>
+            </svg>
+        </ActionButton>
+
+    </div>
+</section>

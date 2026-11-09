@@ -1,0 +1,21 @@
+---
+interface Props {
+    title: string;
+    action: string;
+    variant?: 'primary' | 'secondary';
+}
+
+const { title, action, variant = 'primary' } = Astro.props;
+
+const base = "py-2.5 px-6 rounded-md text-sm font-medium flex items-center justify-center gap-3 hover:opacity-90 transition";
+const variants = {
+    primary: "bg-primary text-white border border-primary",
+    secondary: "bg-transparent text-text border border-border",
+};
+---
+
+
+<a href={action} class={`${base} ${variants[variant]}`}>
+    <span>{title}</span>
+    <slot />
+</a>

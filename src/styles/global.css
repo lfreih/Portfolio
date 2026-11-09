@@ -9,24 +9,42 @@
   --color-coral-pale: #FCECE6;
   --color-noir: #111111;
 
+  --color-bleu: #1A56DB;
+  --color-bleu-pale: #eaf6ff;
+  --color-terracotta: #DC4E1A;
+  --color-light: #FAF8F3;
+  
+  --font-design: 'BaticaSans', system-ui, sans-serif;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+
   /* usage variables */
-  --color-primary: var(--color-teal);
-  --color-primary-dark: var(--color-teal-dark);
-  --color-primary-pale: var(--color-teal-pale);
+  --color-primary: var(--color-bleu);
+  --color-primary-dark: var(--color-bleu);
+  --color-primary-pale: var(--color-bleu-pale);
   --color-accent: var(--color-coral);
   --color-accent-pale: var(--color-coral-pale);
   --color-text: var(--color-noir);
+
+  --font-title: var(--font-design);
 }
 
-:root {
-  --font-serif: 'DM Serif Display', Georgia, serif;
-  --font-sans: 'DM Sans', system-ui, sans-serif;
+@font-face {
+  font-family: 'BaticaSans';
+  src: url('/fonts/BaticaSans-Regular.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
 }
 
 body {
   font-family: var(--font-sans);
   color: theme(--color-text);
   background: #fff;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-title);
+  font-weight: 500;
 }
 
 .scrollbar-hide {

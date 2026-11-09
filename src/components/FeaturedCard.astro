@@ -1,4 +1,6 @@
 ---
+import TagDomain from './TagDomain.astro';
+
 interface Props {
     title: string;
     type?: string;
@@ -6,6 +8,7 @@ interface Props {
     slug: string;
     desc: string;
     bgColor?: string;
+    image?: string;
 }
 
 const {
@@ -13,30 +16,40 @@ const {
     stack,
     slug,
     desc,
-    bgColor = "bg-[#9db2c9]"
+    image
 } = Astro.props;
 ---
 
 <a 
     href={`/projects/${slug}`} 
-    class="group w-60 shrink-0 rounded-2xl bg-white overflow-hidden shadow-xs flex flex-col snap-start border border-black/5"
+    class="group w-76 shrink-0 rounded-lg bg-primary-pale overflow-hidden flex flex-col snap-start border border-primary/5 p-4"
 >
-    <!-- Zone couleur supérieure -->
-    <div class={`h-36 ${bgColor} p-3 relative flex flex-wrap gap-1.5 content-start`}>
-        {stack.slice(0, 2).map((tag, idx) => (
-            <span class={`text-[10px] font-medium px-2 py-0.5 rounded-md text-white ${idx === 0 ? 'bg-noir' : 'bg-accent'}`}>
-                {tag}
-            </span>
-        ))}
-    </div>
 
-    <!-- Zone texte inférieure -->
-    <div class="p-3.5 bg-white flex flex-col gap-0.5">
-        <h3 class="text-sm font-semibold text-noir">
+    <div class="h-42 w-full mb-4 border-0.5 border-black/5 shadow-lg/5">
+        {image && (
+            <img
+                src={image}
+                alt={`Aperçu de ${title}`}
+                class="w-full h-full object-top object-cover transition-transform duration-300 group-hover:scale-105 rounded-md"
+            />
+        )}
+    </div>
+   
+    <div class="mb-4">
+        <h3 class="text-lg font-semibold text-noir">
             {title}
         </h3>
-        <p class="text-xs text-neutral-400 truncate">
+        <p class="text-xs text-neutral-500 line-clamp-2">
             {desc}
         </p>
+    </div>
+
+     <div class="flex flex-wrap gap-1.5">
+        {stack.slice(0, 2).map((tag, idx) => (
+            <TagDomain 
+                content={tag}
+                size='small'
+            />
+        ))}
     </div>
 </a>

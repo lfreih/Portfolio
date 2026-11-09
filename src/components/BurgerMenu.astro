@@ -11,9 +11,9 @@ const currentPath = Astro.url.pathname;
     aria-label="Ouvrir le menu"
     class="flex flex-col gap-1 p-1 cursor-pointer"
 >
-    <span class="block h-[1.5px] w-5 bg-primary"></span>
-    <span class="block h-[1.5px] w-3.25 bg-primary"></span>
-    <span class="block h-[1.5px] w-5 bg-primary"></span>
+    <span class="block h-[1.5px] w-5 bg-primary rounded-full"></span>
+    <span class="block h-[1.5px] w-4 bg-primary rounded-full"></span>
+    <span class="block h-[1.5px] w-5 bg-primary rounded-full"></span>
 </button>
 
 <!-- background overlay -->
@@ -28,10 +28,7 @@ const currentPath = Astro.url.pathname;
     class="fixed top-0 right-0 h-full w-[85%] max-w-sm bg-white z-50 flex flex-col translate-x-full transition-transform duration-300"
 >
     <!-- Top : logo + close -->
-    <div class="flex items-center justify-between px-6 py-3 border-b border-neutral-100">
-        <a href="/" class="font-serif text-xl text-primary">
-            lfreih<span class="text-accent">.</span>
-        </a>
+    <div class="flex items-center justify-end px-6 pt-3">
         <button id="close-btn" aria-label="Fermer le menu" class="text-2xl text-neutral-400 leading-none cursor-pointer">
             ✕
         </button>
@@ -39,23 +36,38 @@ const currentPath = Astro.url.pathname;
 
     <!-- Identity -->
     <div class="px-6 py-5 border-b border-neutral-100 flex flex-col gap-1.5">
-        <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-green-600 shrink-0"></span>
-            <span class="text-xs text-neutral-400">Recherche alternance · 3 ans</span>
+
+        <div class="flex gap-2.5 text-xs text-gray-600 py-2">
+            <svg class="w-4 h-4 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/>
+                <circle cx="12" cy="10" r="3"/>
+            </svg>
+
+            <div>
+                <p>Recherche une alternance ou un stage alterné</p>
+                <p>Dev web / logiciel · Bordeaux</p>
+                <br>
+                <p>Disponible dès maintenant</p>
+            </div>
         </div>
-        <p class="font-serif text-lg text-primary">
-            Lucie <em class="text-accent">Freihaut</em>
+
+        <!-- <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-600 shrink-0"></span>
+            <span class="text-xs text-neutral-400">Recherche alternance ou stage alterné</span>
+        </div> -->
+        <!-- <p class="font-title text-lg">
+            Lucie Freihaut
         </p>
         <p class="text-xs text-neutral-400 leading-relaxed">
             Dev web / logiciel · Bordeaux
-        </p>
+        </p> -->
     </div>
 
     <!-- nav links -->
     <nav class="flex flex-col py-2">
         <NavLink href="/" label="Accueil" />
-        <NavLink href="/projects" label="Mes réalisations" />
-        <NavLink href="/about" label="À propos" />
+        <NavLink href="/projects" label="Mes projets" />
+        <NavLink href="/about" label="A propos" />
     </nav>
 
   <!-- menu footer -->

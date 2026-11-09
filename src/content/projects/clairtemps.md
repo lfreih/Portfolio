@@ -8,7 +8,7 @@ tag: [Web, API, UI]
 une: true
 # websiteLink: https://clairtemps.lucie-freihaut.fr
 githubLink: https://github.com/m4rguerite/sae401
-cover: /images/clairtemps/cover.jpg
+cover: /images/clairtemps/cover.png
 images:
   - src: /images/clairtemps/accueil-desktop.jpg
     alt: Page d'accueil · desktop

@@ -5,7 +5,7 @@ interface Props {
     slug: string;
     tags: string[];
     searchableTags?: string[];
-    bgColor?: string;
+    image?: string;
 }
 
 const { 
@@ -14,7 +14,7 @@ const {
     slug, 
     tags, 
     searchableTags, 
-    bgColor = "bg-[#9db2c9]" 
+    image 
 } = Astro.props;
 ---
 
@@ -25,15 +25,23 @@ const {
     class="project-card group flex rounded-2xl bg-neutral-50 border border-neutral-200 overflow-hidden hover:border-neutral-300 transition"
 >
     <!-- left color bloc -->
-    <div class={`w-24 shrink-0 ${bgColor} rounded-l-2xl`}></div>
+    <div class={`w-28 shrink-0 bg-primary-pale rounded-l-2xl`}>
+        {image && (
+            <img
+                src={image}
+                alt={`Aperçu de ${title}`}
+                class="w-full h-full object-top object-cover transition-transform duration-300 group-hover:scale-105 rounded-md"
+            />
+        )}
+    </div>
 
     <!-- Contenu textuel à droite -->
-    <div class="p-3.5 flex flex-col justify-between flex-1 gap-2 relative">
+    <div class="p-3.5 flex flex-col justify-between flex-1 gap-2">
         <div class="pr-4">
-            <h2 class="text-sm font-bold text-noir leading-tight">
+            <h2 class="text-lg font-bold leading-tight">
                 {title}
             </h2>
-            <p class="text-[11px] text-neutral-400 leading-snug mt-1 line-clamp-2">
+            <p class="text-xs text-neutral-500/80 leading-snug mt-1 line-clamp-2">
                 {desc}
             </p>
         </div>
@@ -46,11 +54,5 @@ const {
                 </span>
             ))}
         </div>
-
-        <span class="absolute top-1/2 -translate-y-1/2 right-3 text-neutral-300 group-hover:translate-x-0.5 group-hover:text-neutral-500 transition">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m9 18 6-6-6-6"/>
-            </svg>
-        </span>
     </div>
 </a>

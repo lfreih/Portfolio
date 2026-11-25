@@ -2,40 +2,30 @@
 import { getCollection } from 'astro:content'
 
 import Base from '../layouts/Base.astro';
-import ProjectCard from '../components/ProjectCard.astro';
 import ProjectListCard from '../components/ProjectListCard.astro';
 
 const allProjects = await getCollection('projects');
 
 const filters = ['Tous', 'Web', 'UI/UX', 'API', 'Design', 'Logiciel', 'Jeu'];
 
-const pastelColors = [
-    'bg-[#9db2c9]', 
-    'bg-[#b1a4bc]', 
-    'bg-[#9bb8a6]', 
-    'bg-[#bec29e]'  
-];
 ---
-
-<Base title="Mes réalisations |">
-    <div class="px-6 py-6 space-y-6">
+<!-- TODO régler la hauteur quand peu de projets -->
+<Base title="Mes projets |">
+    <div class=" py-6">
         
-        <!-- page title -->
-        <header class="space-y-1">
-            <h1 class="font-serif text-3xl font-bold text-noir leading-tight">
-                Mes <span class="text-accent italic font-normal">réalisations</span>
-            </h1>
-        </header>
+        <h1 class="text-3xl font-bold text-primary px-5 mb-6">
+            Mes projets
+        </h1>
 
         <!-- filter nav -->
-        <div class="flex flex-no-wrap overflow-auto scrollbar-hide gap-2" id="filter-container">
+        <div class="flex flex-no-wrap overflow-auto scrollbar-hide gap-2 pb-2 mb-4 px-5" id="filter-container">
             {filters.map((filter, index) => (
                 <button 
                     type="button"
                     data-filter={filter.toLowerCase()}
-                    class={`filter-btn px-3 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer ${
+                    class={`filter-btn px-2.5 py-1 rounded-full text-sm font-medium border transition cursor-pointer ${
                         index === 0 
-                        ? 'active-filter bg-noir text-white border-noir' 
+                        ? 'active-filter bg-primary/80 text-white border-primary/80 shadow-sm' 
                         : 'bg-white text-neutral-500 border-neutral-200 hover:border-neutral-400'
                     }`}
                 >
@@ -45,7 +35,7 @@ const pastelColors = [
         </div>
 
         <!-- project cards list -->
-        <div class="flex flex-col gap-3.5 mb-3" id="projects-list">
+        <div class="flex flex-col gap-3.5 mb-4 px-5" id="projects-list">
             {allProjects.map((p, index) => {
                 return (
                     <ProjectListCard
@@ -54,7 +44,7 @@ const pastelColors = [
                         slug={p.id}
                         tags={p.data.stack}
                         searchableTags={[...p.data.stack, ...(p.data.tag ?? [])]}
-                        bgColor={pastelColors[index % pastelColors.length]}
+                        image={p.data.cover}
                     />
                 );
             })}
@@ -73,12 +63,12 @@ const pastelColors = [
 
             // update active status
             buttons.forEach((b) => {
-                b.classList.remove('bg-noir', 'text-white', 'border-noir');
+                b.classList.remove('bg-primary/80', 'text-white', 'border-primary/80', 'shadow-sm');
                 b.classList.add('bg-white', 'text-neutral-500', 'border-neutral-200');
             });
 
             btn.classList.remove('bg-white', 'text-neutral-500', 'border-neutral-200');
-            btn.classList.add('bg-noir', 'text-white', 'border-noir');
+            btn.classList.add('bg-primary/80', 'text-white', 'border-primary/80', 'shadow-sm');
 
             // filter list elements
             cards.forEach((card) => {

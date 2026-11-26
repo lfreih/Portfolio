@@ -6,7 +6,7 @@ const allProjects = await getCollection('projects');
 const featuredProjects = allProjects.filter((p) => p.data.une);
 ---
 
-<section class="py-7 px-5">
+<section class="py-7 px-6">
     <div class="flex justify-between items-center ">
         <h2 class="text-3xl font-semibold text-primary-dark">A la une</h2>
 
@@ -30,7 +30,6 @@ const featuredProjects = allProjects.filter((p) => p.data.une);
                     stack={p.data.stack}
                     slug={p.id}
                     desc={p.data.desc}
-                    bgColor={index % 2 === 0 ? "bg-[#9eb3d2]" : "bg-[#b4a6c9]"}
                     image={p.data.cover}
                 />
             ))}

@@ -5,6 +5,8 @@ import ProjectMetrics from '../../components/ProjectMetrics.astro';
 import ProjectSteps from '../../components/ProjectSteps.astro';
 import ProjectTakeaway from '../../components/ProjectTakeaway.astro';
 import NextProject from '../../components/NextProject.astro';
+import TagDomain from '../../components/TagDomain.astro';
+import Accordion from '../../components/Accordion.astro';
 
 export async function getStaticPaths() {
     const projects = await getCollection('projects');
@@ -33,105 +35,183 @@ const p = project.data;
 
 <Project title={`${project.data.title} |`}>
 	<!-- header -->
-    <div class="bg-accent-pale px-6 pt-3 pb-6 flex flex-col gap-4">
+    <div class="px-6 pt-3 pb-6 flex flex-col gap-4">
         <div class="flex justify-end">
             <a href="/projects" class="text-xs text-neutral-400 hover:text-neutral-700 transition">
                 ← Projets
             </a>
         </div>
 
-        <div class="space-y-2.5">
-            <div class="flex items-center gap-2 text-[10px] font-semibold text-accent uppercase tracking-wider">
+        <div>
+            <div class="flex items-center gap-1 text-xs text-gray-500 uppercase tracking-wider mb-2">
                 <span>{project.data.type ?? 'Projet universitaire'}</span>
                 <span>·</span>
-                <span>{project.data.date}</span>
+                <span>{project.data.date ?? 'En cours'}</span>
             </div>
 
+            <h1 class="text-3xl text-primary mb-1">
+                {project.data.title}
+            </h1>
+
+            {p.goal && (
+                <p class="text-sm text-neutral-700 leading-relaxed mb-6">
+                    {p.goal}
+                </p>
+            )}
+
             <!-- stack tags -->
-            <div class="flex flex-wrap gap-1.5">
-                {project.data.stack.map((item, idx) => (
-                <span class={`text-[10px] font-medium px-2.5 py-0.5 rounded-md ${idx === project.data.stack.length - 1 ? 'bg-accent text-white' : 'bg-white text-neutral-600 border border-neutral-200/50'}`}>
-                    {item}
-                </span>
+            <div class="flex flex-wrap gap-1.5 mb-4">
+                {project.data.stack.map((item) => (
+                    <TagDomain 
+                        content={item}
+                        size='small'
+                    />
                 ))}
             </div>
 
-            <h1 class="font-serif text-3xl font-bold text-noir pt-1">
-                {project.data.title.slice(0, 5)}<em class="text-accent italic font-normal">{project.data.title.slice(5)}</em>
-            </h1>
+            <div class="pt-5 px-4 bg-primary-pale border border-gray-200 rounded-lg shadow-xs">
+                <img class="border-t border-x border-gray-300 rounded-tl-lg rounded-tr-lg w-full h-48 object-cover object-top" src={p.cover} alt=""/>
+            </div>
 
-            {p.desc && (
-                <p class="text-xs text-neutral-500 leading-relaxed">
-                    {p.desc}
-                </p>
-            )}
         </div>
     </div>
 
-    <!-- body -->
-    <div class="px-6 py-5 flex flex-col gap-6">
-        
+    <div class="px-6 inline-grid grid-cols-3 w-full gap-4 mb-8">
         <!-- metrics -->
         {project.data.metrics && (
             <ProjectMetrics metrics={project.data.metrics} />
         )}
+    </div>
 
-        <!-- visual galery -->
+    <div class="py-5 px-6">
+        <div class="space-y-4 mb-8">
+            <div class="">
+                <h2 class="font-title text-xl">Ma démarche</h2>
+        
+                <p>
+                    Sur ce projet, j'ai fait blabla
+                </p>
+            </div>
+            
+            {p.approach && 
+            <ProjectSteps steps={p.approach} />
+            }
+            
+        </div>
+
         {p.images && p.images.length > 0 && (
-            <section class="space-y-3">
-                <div class="flex items-center justify-between text-[10px] uppercase tracking-wider font-semibold text-neutral-400">
-                    <span>Visuels</span>
-                    <span id="gallery-counter">1 / {p.images.length}</span>
-                </div>
+        <div class="space-y-2">
+            <h2 class="font-title text-xl">Le projet en images</h2>
 
-                <div id="gallery-carousel" 
-                    class="flex gap-3 overflow-x-auto scrollbar-hide pb-2 snap-x snap-mandatory -mx-6 px-6 scroll-smooth">
-                    {p.images.map((img) => (
+            <div class="">
+                {p.images.map((img) => (
+                    <div class="mb-6">
+                        <h3>Titre</h3>
+                        <p class="text-sm mb-3">{img.alt}</p>
+
                         <img
                             src={img.src}
                             alt={img.alt}
-                            class="w-56 h-36 shrink-0 rounded-2xl object-cover snap-start"
+                            class="border border-gray-200 rounded-lg w-full h-48 object-cover object-top"
                         />
-                    ))}
-                </div>
+                    </div>
+                ))}
+            </div>
 
-                <div class="flex justify-center items-center gap-1">
-                    {p.images.map((_, i) => (
-                        <span
-                            class={`gallery-dot rounded-full bg-accent transition-all duration-300 ${
-                                i === 0 ? 'w-3.5 h-1' : 'w-1 h-1 bg-accent/30'
-                            }`}
-                            data-index={i}
-                        ></span>
-                    ))}
-                </div>
-            </section>
+
+            {/* <!-- visual galery -->
+            {p.images && p.images.length > 0 && (
+                <section class="space-y-3 mb-6 px-6">
+
+                    <div id="gallery-carousel" 
+                        class="flex gap-3 overflow-x-auto scrollbar-hide pb-2 snap-x snap-mandatory scroll-smooth">
+                        {p.images.map((img) => (
+                            <div class="flex shrink-0 flex-col snap-start">
+                                <span class="text-xs text-gray-500/80 mb-1">{img.alt}</span>
+                                <img
+                                    src={img.src}
+                                    alt={img.alt}
+                                    class="w-62 h-fit shrink-0 rounded-2xl object-cover border border-gray-400"
+                                />
+                            </div>
+                        ))}
+                    </div>
+
+                    <div class="flex justify-center items-center gap-1.5">
+                        {p.images.map((_, i) => (
+                            <span
+                                class={`gallery-dot rounded-full bg-primary transition-all duration-300 ${
+                                    i === 0 ? 'w-4 h-1.5' : 'w-1.5 h-1.5 bg-primary/30'
+                                }`}
+                                data-index={i}
+                            ></span>
+                        ))}
+                    </div>
+                </section>
+            )} */}
+
+        </div>
         )}
 
-        <!-- approach / steps -->
-        {p.approach && <ProjectSteps steps={p.approach} />}
+        <div class="space-y-4 mb-4">
+            <h2 class="font-title text-xl">Choix et contraintes</h2>
+    
+            <div class="">
+                <hr class="text-gray-100">
+                <p class="py-0.5 px-2 bg-gray-200 w-fit font-semibold text-[11px] rounded-full">Choix ou contrainte</p>
+                <h3>Titre choix</h3>
+                <p>blabla</p>
+            </div>
+            
+            <div class="">
+                <hr class="text-gray-100">
+                <p class="py-0.5 px-2 bg-gray-200 w-fit font-semibold text-[11px] rounded-full">Choix ou contrainte</p>
+                <h3>Titre choix</h3>
+                <p>blabla</p>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <h2 class="font-title text-xl">Ce que je retiens</h2>
+
+            <p>{p.learned}</p>
+
+            <div class="">
+                <Accordion items={p.extras} />
+            </div>
+        </div>
+
+        <!-- action links -->
+        <div class="space-y-1">
+            <h2>Envie de découvrir le projet ?</h2>
+            <!-- <p class="text-sm mb-2">Retrouver l'application et son code source</p> -->
+
+            <!-- {project.data.websiteLink && ( -->
+            <a href={project.data.websiteLink}>
+
+                <span>Voir l'application</span>
+            </a>
+            <!-- )} -->
+
+            {project.data.githubLink && (
+            <div class="flex gap-2 items-center">
+
+                <span class="text-neutral-600">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path>
+                    </svg>
+                </span>
+
+                <a href={project.data.githubLink}>
+                    
+                    <span>Consulter le code source</span>
+                </a>
+            </div>
+            )}
+        </div>
 
         <!-- what I learned -->
-        {p.learned && <ProjectTakeaway text={p.learned} />}
-
-        <!-- action buttons -->
-        <div class="flex flex-col gap-2 pt-2">
-            <a 
-                href={project.data.websiteLink ?? "#"} 
-                class="w-full py-3.5 px-5 rounded-2xl bg-noir text-white text-xs font-semibold flex items-center justify-between hover:opacity-90 transition"
-            >
-                <span>Voir le site</span>
-                <span>→</span>
-            </a>
-            <a 
-                href={project.data.githubLink ?? "#"} 
-                target="_blank" 
-                rel="noreferrer"
-                class="w-full py-3.5 px-5 rounded-2xl bg-white border border-neutral-200 text-noir text-xs font-semibold text-center hover:bg-neutral-50 transition"
-            >
-                GitHub
-            </a>
-        </div>
+        <!-- {p.learned && <ProjectTakeaway text={p.learned} />} -->
 
         {nextProject && (
             <NextProject 
@@ -158,11 +238,11 @@ const p = project.data;
         dots.forEach((dot, i) => {
             const el = dot as HTMLElement;
             if (i === current) {
-                el.classList.remove('w-1', 'bg-accent/30');
-                el.classList.add('w-3.5', 'bg-accent');
+                el.classList.remove('w-1.5', 'bg-primary/30');
+                el.classList.add('w-4', 'bg-primary');
             } else {
-                el.classList.remove('w-3.5', 'bg-accent');
-                el.classList.add('w-1', 'bg-accent/30');
+                el.classList.remove('w-4', 'bg-primary');
+                el.classList.add('w-1.5', 'bg-primary/30');
             }
         });
 

@@ -22,6 +22,7 @@ const projects = defineCollection({
             })
         ).optional(),
         desc: z.string(),
+        goal: z.string().optional(),
         metrics: z.array(
             z.object({
                 value: z.string(),
@@ -33,6 +34,12 @@ const projects = defineCollection({
                 num: z.string(),
                 title: z.string(),
                 body: z.string(),
+            })
+        ).optional(),
+        extras: z.array(
+            z.object({
+                title: z.string(),
+                content: z.string(),
             })
         ).optional(),
         learned: z.string().optional(),

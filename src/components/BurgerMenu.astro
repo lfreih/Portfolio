@@ -1,6 +1,6 @@
 ---
 import NavLink from "./NavLink.astro";
-import CVButton from "./CVButton.astro";
+import Link from "./Link.astro";
 ---
 
 <!-- burger button -->
@@ -46,35 +46,12 @@ import CVButton from "./CVButton.astro";
         </p>
         
         <div class="space-y-2">
-
-            <a href="/pdf/CV_Lucie_Freihaut.pdf"
-                class="w-fit flex items-center gap-2 text-sm text-gray-700 border-b border-b-gray-300 border-dashed hover:text-primary"
-            >
-                <span>Télécharger mon CV</span>
-                <svg class="size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M7 7h10v10"/><path d="M7 17 17 7"/>
-                </svg>
-            </a>
-            <a href="https://github.com/lfreih"
-                class="w-fit flex items-center gap-2 text-sm text-gray-700 border-b border-b-gray-300 border-dashed hover:text-primary"
-            >
-                <span>GitHub</span>
-                <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M7 7h10v10"/><path d="M7 17 17 7"/>
-                </svg>
-            </a>
-            <a href="https://linkedin.com/in/lucie-freihaut"
-                class="w-fit flex items-center gap-2 text-sm text-gray-700 border-b border-b-gray-300 border-dashed hover:text-primary"
-            >
-                <span>Linkedin</span>
-                <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M7 7h10v10"/><path d="M7 17 17 7"/>
-                </svg>
-            </a>
+            <Link href="/pdf/CV_Lucie_Freihaut.pdf" label="Télécharger mon CV" />
+            <Link href="https://github.com/lfreih" label="GitHub" />
+            <Link href="https://linkedin.com/in/lucie-freihaut" label="Linkedin" />
         </div>
 
     </div>
-
 </div>
 
 <script>

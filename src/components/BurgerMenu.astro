@@ -1,19 +1,17 @@
 ---
 import NavLink from "./NavLink.astro";
 import CVButton from "./CVButton.astro";
-
-const currentPath = Astro.url.pathname;
 ---
 
 <!-- burger button -->
 <button
     id="burger-btn"
     aria-label="Ouvrir le menu"
-    class="flex flex-col gap-1 p-1 cursor-pointer"
+    class="flex flex-col gap-1 p-1 cursor-pointer rounded-full"
 >
-    <span class="block h-[1.5px] w-5 bg-primary rounded-full"></span>
-    <span class="block h-[1.5px] w-4 bg-primary rounded-full"></span>
-    <span class="block h-[1.5px] w-5 bg-primary rounded-full"></span>
+    <svg class="size-6.5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+    </svg>
 </button>
 
 <!-- background overlay -->
@@ -25,59 +23,58 @@ const currentPath = Astro.url.pathname;
 <!-- menu panel -->
 <div
     id="menu-panel"
-    class="fixed top-0 right-0 h-full w-[85%] max-w-sm bg-white z-50 flex flex-col translate-x-full transition-transform duration-300"
+    class="fixed top-0 right-0 h-full w-[75%] max-w-sm bg-white z-50 flex flex-col translate-x-full transition-transform duration-300"
 >
     <!-- Top : logo + close -->
-    <div class="flex items-center justify-end px-6 pt-3">
+    <div class="flex items-center justify-end pe-7 py-4">
         <button id="close-btn" aria-label="Fermer le menu" class="text-2xl text-neutral-400 leading-none cursor-pointer">
-            ✕
+            <svg class="size-6.5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+            </svg>
+
         </button>
     </div>
 
-    <!-- Identity -->
-    <div class="px-6 py-5 border-b border-neutral-100 flex flex-col gap-1.5">
-
-        <div class="flex gap-2.5 text-xs text-gray-600 py-2">
-            <svg class="w-4 h-4 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/>
-                <circle cx="12" cy="10" r="3"/>
-            </svg>
-
-            <div>
-                <p>Recherche une alternance ou un stage alterné</p>
-                <p>Dev web / logiciel · Bordeaux</p>
-                <br>
-                <p>Disponible dès maintenant</p>
-            </div>
-        </div>
-
-        <!-- <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-emerald-600 shrink-0"></span>
-            <span class="text-xs text-neutral-400">Recherche alternance ou stage alterné</span>
-        </div> -->
-        <!-- <p class="font-title text-lg">
-            Lucie Freihaut
-        </p>
-        <p class="text-xs text-neutral-400 leading-relaxed">
-            Dev web / logiciel · Bordeaux
-        </p> -->
-    </div>
-
-    <!-- nav links -->
-    <nav class="flex flex-col py-2">
+    <nav class="flex flex-col px-4 gap-2 mb-7">
         <NavLink href="/" label="Accueil" />
         <NavLink href="/projects" label="Mes projets" />
-        <NavLink href="/about" label="A propos" />
     </nav>
 
-  <!-- menu footer -->
-    <div class="mt-3 px-6 py-5 flex flex-col gap-3">
-        <CVButton />
-        <div class="flex gap-4">
-            <a href="https://github.com/lfreih" target="_blank" class="text-sm text-neutral-400 hover:text-primary transition">GitHub</a>
-            <a href="https://linkedin.com/in/lucie-freihaut" target="_blank" class="text-sm text-neutral-400 hover:text-primary transition">LinkedIn</a>
+    <div class="space-y-2 px-6">
+        <p class="font-design text-xl">
+            Me contacter
+        </p>
+        
+        <div class="space-y-2">
+
+            <a href="/pdf/CV_Lucie_Freihaut.pdf"
+                class="w-fit flex items-center gap-2 text-sm text-gray-700 border-b border-b-gray-300 border-dashed hover:text-primary"
+            >
+                <span>Télécharger mon CV</span>
+                <svg class="size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 7h10v10"/><path d="M7 17 17 7"/>
+                </svg>
+            </a>
+            <a href="https://github.com/lfreih"
+                class="w-fit flex items-center gap-2 text-sm text-gray-700 border-b border-b-gray-300 border-dashed hover:text-primary"
+            >
+                <span>GitHub</span>
+                <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 7h10v10"/><path d="M7 17 17 7"/>
+                </svg>
+            </a>
+            <a href="https://linkedin.com/in/lucie-freihaut"
+                class="w-fit flex items-center gap-2 text-sm text-gray-700 border-b border-b-gray-300 border-dashed hover:text-primary"
+            >
+                <span>Linkedin</span>
+                <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 7h10v10"/><path d="M7 17 17 7"/>
+                </svg>
+            </a>
         </div>
+
     </div>
+
 </div>
 
 <script>

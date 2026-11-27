@@ -9,8 +9,9 @@ const isActive = Astro.url.pathname.startsWith(href) && href !== '/'
 ---
 <a 
     href={href}
-    class={`font-title text-2xl px-6 py-4 border-b border-neutral-100 transition ${
-        isActive ? 'text-primary' : 'text-noir hover:text-primary'
+    class={`text-lg font-medium px-5 py-3  rounded-lg transition ${
+        isActive ? 'text-white bg-primary ' 
+                : 'text-noir bg-linear-to-r from-gray-200 to-gray-50'
     }`}
 >
     {label}

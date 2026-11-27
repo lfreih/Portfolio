@@ -13,9 +13,6 @@
   --color-bleu-pale: #eaf6ff;
   --color-terracotta: #DC4E1A;
   --color-light: #FAF8F3;
-  
-  --font-design: 'BaticaSans', system-ui, sans-serif;
-  --font-sans: 'DM Sans', system-ui, sans-serif;
 
   /* usage variables */
   --color-primary: var(--color-bleu);
@@ -24,7 +21,9 @@
   --color-accent: var(--color-coral);
   --color-accent-pale: var(--color-coral-pale);
   --color-text: var(--color-noir);
-
+  
+  --font-design: 'BaticaSans', system-ui, sans-serif;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
   --font-title: var(--font-design);
 }
 

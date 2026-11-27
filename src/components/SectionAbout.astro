@@ -1,5 +1,11 @@
 ---
+import Link from "./Link.astro";
+import TechnicalSkill from "./TechnicalSkill.astro";
 
+const webSkills = ['PHP', 'Laravel', 'Symfony', 'JavaScript', 'Vue.js', 'Tailwind CSS'];
+const softwareSkills = ['Java', 'C++', 'C#'];
+const dataSkills = ['MySQL', 'MongoDB'];
+const creationSkills = ['UI / UX', 'Figma', 'Git', 'Unity'];
 ---
 
 <section id="about" class="py-7 px-6">
@@ -11,7 +17,6 @@
         </div>
 
         <div class="flex flex-col gap-4 justify-center">
-
             <p>Développeuse web & logiciel</p>
     
             <div class="flex gap-3">
@@ -44,79 +49,20 @@
 
     <p class="mb-3">Des interfaces web aux fondations logiciel, j'aime explorer, apprendre et construire. Les projets associatifs m'ont aussi appris à imaginer et à avancer ensemble.</p>
     
-    <a href="/pdf/CV_Lucie_Freihaut.pdf"
-        class="w-fit flex items-center gap-2 text-sm text-gray-700 border-b border-b-gray-300 hover:text-primary pb-1 mb-8"
-    >
-        <span>Télécharger mon CV</span>
-        <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M7 7h10v10"/><path d="M7 17 17 7"/>
-        </svg>
-    </a>
-
-    <div>
-        <p class="font-title text-lg">Ma stack</p>
-
-        <div class="flex flex-wrap gap-2 text-sm mt-3 mb-5">
-            <span class="border border-gray-300 rounded-md px-2.5 py-1">Laravel</span>
-            <span class="border border-gray-300 rounded-md px-2.5 py-1">MySQL</span>
-            <span class="border border-gray-300 rounded-md px-2.5 py-1">MongoDB</span>
-            <span class="border border-gray-300 rounded-md px-2.5 py-1">Symfony</span>
-            <span class="border border-gray-300 rounded-md px-2.5 py-1">Vue.js</span>
-            <span class="border border-gray-300 rounded-md px-2.5 py-1">Tailwind CSS</span>
-            <span class="border border-gray-300 rounded-md px-2.5 py-1">UI / UX</span>
-            <span class="border border-gray-300 rounded-md px-2.5 py-1">~Java</span>
-            <span class="border border-gray-300 rounded-md px-2.5 py-1">~C++</span>
-        </div>
+    <div class="mb-8">
+        <Link href="/cv" label="Télécharger mon CV" />
     </div>
-    
-    <!-- Stack -->
-    <div class="mt-9">
 
-        <h3 class="font-title text-lg font-semibold text-primary-dark">
-            Mon environnement technique
-        </h3>
+    <div class="space-y-1">
+        <h2 class="text-lg">
+            Mes compétences techniques
+        </h2>
 
-        <div class="mt-4 space-y-4">
-
-            <div>
-                <p class="text-xs text-neutral-400 mb-2">
-                    Développement
-                </p>
-                <div class="flex flex-wrap gap-2">
-                    {["PHP", "Laravel", "Symfony", "JavaScript", "Vue.js", "Tailwind CSS"].map(tag => (
-                        <span class="text-xs px-2.5 py-1 rounded-full bg-gray-100 border border-gray-200">
-                            {tag}
-                        </span>
-                    ))}
-                </div>
-            </div>
-
-            <div>
-                <p class="text-xs text-neutral-400 mb-2">
-                    Données
-                </p>
-                <div class="flex flex-wrap gap-2">
-                    {["MySQL", "MongoDB", "PostgreSQL"].map(tag => (
-                        <span class="text-xs px-2.5 py-1 rounded-full bg-gray-100 border border-gray-200">
-                            {tag}
-                        </span>
-                    ))}
-                </div>
-            </div>
-
-            <div>
-                <p class="text-xs text-neutral-400 mb-2">
-                    Conception & autres
-                </p>
-                <div class="flex flex-wrap gap-2">
-                    {["UI / UX", "Figma", "Git", "Unity"].map(tag => (
-                        <span class="text-xs px-2.5 py-1 rounded-full bg-gray-100 border border-gray-200">
-                            {tag}
-                        </span>
-                    ))}
-                </div>
-            </div>
-
+        <div class="space-y-4">
+            <TechnicalSkill title="Développement web" skills={webSkills} />
+            <TechnicalSkill title="Base de données" skills={dataSkills} />
+            <TechnicalSkill title="Développement logiciel" skills={softwareSkills} />
+            <TechnicalSkill title="Conception & autres" skills={creationSkills} />
         </div>
     </div>
 

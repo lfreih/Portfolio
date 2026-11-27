@@ -9,4 +9,8 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
+
+  redirects: {
+    '/cv': '/pdf/CV_Lucie_Freihaut.pdf',
+  },
 });
